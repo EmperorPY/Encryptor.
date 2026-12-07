@@ -5,12 +5,12 @@ import base64
 import os
 from getpass import getpass #Very cool library
 
-def derive_key(password, salt):
+def derive_key(password, salt, iterations=480_000):
     kdf = PBKDF2HMAC(
         algorithm=hashes.SHA256(),
         length=32,
         salt=salt,
-        iterations=480_000_00,
+        iterations=iterations
     )
     print("hashing...")
     return base64.urlsafe_b64encode(kdf.derive(password.encode())) # Lets me use the right format fernet expects and pbkdf2hmac takes the master password and salt to encrypt.
@@ -33,7 +33,13 @@ else:
     print("New salt generated and saved!")
 
 master_password = getpass("Enter your master password: ")
-key = derive_key(master_password, salt) # Makes a key based on the hashed password and salt.
+try:
+    iterations = int(input("Hash iterations (100000+ recommended): "))
+except ValueError:
+    print("Invalid input. Using default 480,000 iterations.")
+    iterations = 480_000
+
+key = derive_key(master_password, salt, iterations) # Makes a key based on the hashed password, salt, and custom iterations.
 
 cipher = Fernet(key)
 
