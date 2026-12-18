@@ -4,7 +4,7 @@ This is a Python project I made while learning Python and Encryption tools.
 
 ## What it does
 
-This project is a local terminal application that lets you securely store and encrypt passwords. It uses industry-standard encryption to hash and derive 48000000 times and a master password for extreme security.
+This project is a local terminal application that lets you securely store and encrypt passwords. It uses industry-standard encryption to hash and derive a custom amount of times and a master password for extreme security.
 
 ## Features
 
@@ -34,9 +34,9 @@ python Encrypter.py
 
 ## Made with
 
-Python, getpass, base64, cryptography.
+Python, cryptography.
 
 ## Future improvements
 
 * A remove website/password feature.
-* GUI?
+
